@@ -1,0 +1,14 @@
+# Orchestra runtime
+.orchestra/
+.worktrees/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
