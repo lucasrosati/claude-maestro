@@ -56,23 +56,37 @@ As alternativas nao sao otimas:
 Cada agente e uma instancia padrao de Claude Code com `--resume --name`. Sem forks, sem wrappers, sem hacks. So tmux + git worktrees + um protocolo de coordenacao.
 
 ```
-┌─────────────────── tmux session: orchestra ───────────────────┐
-│                                                                │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
-│  │     lead     │  │   agent-1    │  │      Dashboard       │ │
-│  │              │  │              │  │                      │ │
-│  │  claude      │  │  claude      │  │  ● lead: working     │ │
-│  │  --name lead │  │  --name      │  │  ● agent-1: working  │ │
-│  │              │  │    agent-1   │  │  ○ agent-2: idle     │ │
-│  ├──────────────┤  ├──────────────┤  │                      │ │
-│  │   agent-2    │  │   agent-3    │  │  Messages: 2 unread  │ │
-│  │              │  │              │  │                      │ │
-│  │  claude      │  │  claude      │  │                      │ │
-│  │  --name      │  │  --name      │  │                      │ │
-│  │    agent-2   │  │    agent-3   │  │                      │ │
-│  └──────────────┘  └──────────────┘  └──────────────────────┘ │
-│                                                                │
-└────────────────────────────────────────────────────────────────┘
+  tmux session: orchestra
+ ┌────────────────────────────────────────────────────────────────┐
+ │                                                                │
+ │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
+ │  │     lead     │  │   agent-1    │  │      dashboard       │ │
+ │  │              │  │              │  │                      │ │
+ │  │  claude      │  │  claude      │  │  ● lead: working     │ │
+ │  │  --name lead │  │  --name      │  │  ● agent-1: working  │ │
+ │  │              │  │    agent-1   │  │  ○ agent-2: idle     │ │
+ │  ├──────────────┤  ├──────────────┤  │  ○ agent-3: idle     │ │
+ │  │   agent-2    │  │   agent-3    │  │                      │ │
+ │  │              │  │              │  │  messages: 2 unread   │ │
+ │  │  claude      │  │  claude      │  │                      │ │
+ │  │  --name      │  │  --name      │  │                      │ │
+ │  │    agent-2   │  │    agent-3   │  │                      │ │
+ │  └──────────────┘  └──────────────┘  └──────────────────────┘ │
+ │                                                                │
+ └────────────────────────────────────────────────────────────────┘
+          │              │         reads / writes
+          ▼              ▼              ▼
+ ┌────────────────────────────────────────────────────────────────┐
+ │  .orchestra/                                                   │
+ │                                                                │
+ │  ┌────────────┐ ┌──────────┐ ┌──────────┐ ┌────────────────┐ │
+ │  │ COORD.md   │ │ task.md  │ │ status/  │ │  messages/     │ │
+ │  │ agent rules│ │ task info│ │ statuses │ │ agent messages │ │
+ │  └────────────┘ └──────────┘ └──────────┘ └────────────────┘ │
+ │                                                                │
+ └────────────────────────────────────────────────────────────────┘
+
+       git worktrees · isolated branches · zero file conflicts
 ```
 
 ---
