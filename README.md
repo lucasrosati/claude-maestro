@@ -55,39 +55,9 @@ The alternatives aren't great either:
 
 Each agent is a standard Claude Code instance with `--resume --name`. No forks, no wrappers, no monkey-patching. Just tmux + git worktrees + a coordination protocol.
 
-```
-  tmux session: orchestra
- ┌────────────────────────────────────────────────────────────────┐
- │                                                                │
- │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐ │
- │  │     lead     │  │   agent-1    │  │      dashboard       │ │
- │  │              │  │              │  │                      │ │
- │  │  claude      │  │  claude      │  │  ● lead: working     │ │
- │  │  --name lead │  │  --name      │  │  ● agent-1: working  │ │
- │  │              │  │    agent-1   │  │  ○ agent-2: idle     │ │
- │  ├──────────────┤  ├──────────────┤  │  ○ agent-3: idle     │ │
- │  │   agent-2    │  │   agent-3    │  │                      │ │
- │  │              │  │              │  │  messages: 2 unread   │ │
- │  │  claude      │  │  claude      │  │                      │ │
- │  │  --name      │  │  --name      │  │                      │ │
- │  │    agent-2   │  │    agent-3   │  │                      │ │
- │  └──────────────┘  └──────────────┘  └──────────────────────┘ │
- │                                                                │
- └────────────────────────────────────────────────────────────────┘
-          │              │         reads / writes
-          ▼              ▼              ▼
- ┌────────────────────────────────────────────────────────────────┐
- │  .orchestra/                                                   │
- │                                                                │
- │  ┌────────────┐ ┌──────────┐ ┌──────────┐ ┌────────────────┐ │
- │  │ COORD.md   │ │ task.md  │ │ status/  │ │  messages/     │ │
- │  │ agent rules│ │ task info│ │ statuses │ │ agent messages │ │
- │  └────────────┘ └──────────┘ └──────────┘ └────────────────┘ │
- │                                                                │
- └────────────────────────────────────────────────────────────────┘
-
-       git worktrees · isolated branches · zero file conflicts
-```
+<p align="center">
+  <img src="./docs/architecture.svg" alt="Claude Maestro architecture — tmux grid with 4 agents, dashboard, and .orchestra/ coordination directory" width="680" />
+</p>
 
 ---
 
